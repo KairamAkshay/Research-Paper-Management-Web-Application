@@ -1,0 +1,79 @@
+<%- include('../partials/header', { title: 'Paper Details' }) %>
+
+<div class="max-w-6xl mx-auto">
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center text-sm">
+            <a href="/papers" class="text-slate-500 hover:text-indigo-600 transition">Papers</a>
+            <i class="fas fa-chevron-right mx-3 text-slate-300 text-xs"></i>
+            <span class="text-slate-800 font-medium truncate max-w-[200px] md:max-w-md"><%= paper.title %></span>
+        </div>
+        
+        <% if(isOwnerOrAdmin) { %>
+        <div class="flex space-x-2">
+            <a href="/papers/<%= paper._id %>/edit" class="px-4 py-2 bg-amber-50 text-amber-600 hover:bg-amber-100 rounded-lg font-medium transition text-sm">
+                <i class="fas fa-pen mr-1"></i> Edit
+            </a>
+            <form action="/papers/<%= paper._id %>?_method=DELETE" method="POST" class="inline" onsubmit="return confirm('Delete this paper permanently?');">
+                <button type="submit" class="px-4 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg font-medium transition text-sm">
+                    <i class="fas fa-trash mr-1"></i> Delete
+                </button>
+            </form>
+        </div>
+        <% } %>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-6">
+        <div class="p-8 md:p-10">
+            <div class="mb-4 flex items-center space-x-3">
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider"><%= paper.category %></span>
+                <span class="text-slate-400 text-sm"><i class="fas fa-calendar-alt mr-1"></i> <%= paper.year %></span>
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 leading-tight"><%= paper.title %></h1>
+            
+            <div class="flex items-center text-slate-600 mb-8 border-b border-slate-100 pb-8">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mr-3">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Author(s)</p>
+                        <p class="font-medium text-slate-800"><%= paper.author %></p>
+                    </div>
+                </div>
+                <div class="ml-auto flex items-center">
+                    <div class="text-right">
+                        <p class="text-xs text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Uploaded By</p>
+                        <p class="font-medium text-slate-800"><%= paper.uploadedBy ? paper.uploadedBy.name : 'Unknown' %></p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-slate-800 mb-4">Abstract</h3>
+                <p class="text-slate-600 leading-relaxed max-w-4xl text-justify whitespace-pre-wrap"><%= paper.abstract %></p>
+            </div>
+        </div>
+        
+        <div class="bg-slate-50 p-6 flex items-center justify-between border-t border-slate-100">
+            <div class="flex items-center text-slate-600">
+                <i class="fas fa-file-pdf text-rose-500 text-2xl mr-3"></i>
+                <span class="font-medium truncate max-w-[200px] md:max-w-md"><%= paper.pdfFile %></span>
+            </div>
+            <a href="/uploads/<%= paper.pdfFile %>" target="_blank" download class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg font-medium shadow-sm transition inline-flex items-center">
+                <i class="fas fa-download mr-2"></i> Download PDF
+            </a>
+        </div>
+    </div>
+
+    <!-- PDF Viewer inline (using iframe) -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden h-[600px] md:h-[800px] flex flex-col">
+        <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 font-medium text-slate-700">
+             <span><i class="fas fa-eye mr-2"></i> Document Preview</span>
+             <a href="/uploads/<%= paper.pdfFile %>" target="_blank" class="text-indigo-600 hover:text-indigo-800 text-sm"><i class="fas fa-external-link-alt"></i> Open in new tab</a>
+        </div>
+        <iframe src="/uploads/<%= paper.pdfFile %>" class="w-full flex-1 border-0" title="PDF Preview"></iframe>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<div class="w-full max-w-md z-10 mx-4">
+    <div class="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-2xl shadow-2xl">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-indigo-500 rounded-xl mb-4 text-white shadow-lg">
+                <i class="fas fa-book-open text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-white mb-2">Welcome Back</h2>
+            <p class="text-indigo-200">Sign in to manage research papers</p>
+        </div>
+
+        <form action="/login" method="POST" class="space-y-6">
+            <div>
+                <label for="email" class="block text-sm font-medium text-indigo-100 mb-2">Email Address</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-envelope text-indigo-300"></i>
+                    </div>
+                    <input type="email" name="email" id="email" class="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" placeholder="name@domain.com" required>
+                </div>
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-indigo-100 mb-2">Password</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-lock text-indigo-300"></i>
+                    </div>
+                    <input type="password" name="password" id="password" class="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium shadow-lg hover:shadow-indigo-500/30 transition duration-300 flex items-center justify-center">
+                <span>Sign In</span>
+                <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </button>
+        </form>
+
+        <p class="mt-8 text-center text-indigo-200 text-sm">
+            Don't have an account? 
+            <a href="/register" class="text-white hover:text-indigo-300 font-semibold transition ml-1">Create an account</a>
+        </p>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,64 @@
+<% if (user) { %>
+        </main> <!-- End of Main scroller -->
+    </div> <!-- End of Main Content wrapper -->
+    
+    <!-- Mobile Sidebar Backdrop (hidden by default) -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-40 hidden md:hidden">
+        <div class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity" onclick="toggleSidebar()"></div>
+        <div class="fixed inset-y-0 left-0 flex flex-col w-64 bg-slate-900 text-white shadow-xl z-50 transform transition-transform duration-300 -translate-x-full" id="mobile-sidebar-nav">
+             <div class="h-16 flex items-center justify-between px-4 border-b border-slate-700">
+                <h1 class="text-xl font-bold tracking-wider text-indigo-400"><i class="fas fa-book-open mr-2"></i> RPM</h1>
+                <button onclick="toggleSidebar()" class="text-gray-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <nav class="flex-1 py-4 overflow-y-auto">
+                <ul class="space-y-2 px-4">
+                    <li><a href="/dashboard" class="flex items-center p-3 rounded-lg hover:bg-slate-800 hover:text-indigo-300 transition <%= currentPath === '/dashboard' ? 'bg-slate-800 text-indigo-400' : '' %>"><i class="fas fa-home w-6 mr-3"></i> Dashboard</a></li>
+                    <li><a href="/papers" class="flex items-center p-3 rounded-lg hover:bg-slate-800 hover:text-indigo-300 transition <%= currentPath.startsWith('/papers') ? 'bg-slate-800 text-indigo-400' : '' %>"><i class="fas fa-file-pdf w-6 mr-3"></i> Papers</a></li>
+                    <% if (user.role === 'admin') { %>
+                    <li><a href="/users" class="flex items-center p-3 rounded-lg hover:bg-slate-800 hover:text-indigo-300 transition <%= currentPath.startsWith('/users') ? 'bg-slate-800 text-indigo-400' : '' %>"><i class="fas fa-users w-6 mr-3"></i> Manage Users</a></li>
+                    <% } %>
+                </ul>
+            </nav>
+            <div class="p-4 border-t border-slate-700">
+                <a href="/logout" class="flex items-center p-3 text-red-400 hover:bg-slate-800 hover:text-red-300 rounded-lg transition"><i class="fas fa-sign-out-alt w-6 mr-3"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('mobile-sidebar');
+        const sidebarNav = document.getElementById('mobile-sidebar-nav');
+        
+        function toggleSidebar() {
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => {
+                    sidebarNav.classList.remove('-translate-x-full');
+                }, 10);
+            } else {
+                sidebarNav.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    sidebar.classList.add('hidden');
+                }, 300);
+            }
+        }
+        
+        if(mobileBtn) mobileBtn.addEventListener('click', toggleSidebar);
+    </script>
+<% } else { %>
+    </div> <!-- End of Guest Layout wrapper -->
+<% } %>
+
+<script>
+    // Auto map elements that need auto-close or simple js
+    document.querySelectorAll('.close-msg').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const alert = e.target.closest('.alert-msg');
+            alert.style.opacity = '0';
+            setTimeout(() => alert.remove(), 300);
+        });
+    });
+</script>
+</body>
+</html>

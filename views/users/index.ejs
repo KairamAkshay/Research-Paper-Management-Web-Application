@@ -1,0 +1,68 @@
+<%- include('../partials/header', { title: 'Manage Users' }) %>
+
+<div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-slate-800">System Users</h2>
+    <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full"><%= users.length %> Total Users</span>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
+                    <th class="py-4 px-6 font-semibold">User</th>
+                    <th class="py-4 px-6 font-semibold">Role</th>
+                    <th class="py-4 px-6 font-semibold">Joined / Last Login</th>
+                    <th class="py-4 px-6 font-semibold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(users.length === 0) { %>
+                    <tr><td colspan="4" class="py-8 text-center text-slate-500">No users found.</td></tr>
+                <% } %>
+                <% users.forEach(u => { %>
+                <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition relative group">
+                    <td class="py-4 px-6">
+                        <div class="flex items-center">
+                            <img src="<%= u.profilePicture %>" alt="" class="w-10 h-10 rounded-full border border-slate-200 mr-3">
+                            <div>
+                                <div class="font-semibold text-slate-800"><%= u.name %> 
+                                    <% if (u._id.toString() === user._id.toString()) { %>
+                                        <span class="ml-2 text-xs font-medium bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">You</span>
+                                    <% } %>
+                                </div>
+                                <div class="text-sm text-slate-500 mt-0.5"><i class="fas fa-envelope mr-1 text-slate-300"></i> <%= u.email %></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-6">
+                        <% if(u.role === 'admin') { %>
+                            <span class="px-3 py-1 bg-purple-50 text-purple-600 border border-purple-200 rounded-lg text-xs font-semibold"><i class="fas fa-shield-alt mr-1"></i> Admin</span>
+                        <% } else { %>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 border border-slate-200 rounded-lg text-xs font-semibold"><i class="fas fa-user mr-1"></i> User</span>
+                        <% } %>
+                    </td>
+                    <td class="py-4 px-6 text-sm text-slate-500">
+                        <div class="mb-1"><span class="font-medium text-slate-600">Joined:</span> <%= new Date(u.createdAt).toLocaleDateString() %></div>
+                        <div><span class="font-medium text-slate-600">Last seen:</span> <%= new Date(u.lastLogin).toLocaleDateString() %></div>
+                    </td>
+                    <td class="py-4 px-6 text-right">
+                        <div class="flex justify-end space-x-2">
+                             <a href="/users/<%= u._id %>/edit" class="p-2 text-amber-600 bg-amber-50 hover:bg-amber-100 rounded-lg transition" title="Edit Role"><i class="fas fa-user-edit w-4 text-center"></i></a>
+                             <% if (u._id.toString() !== user._id.toString()) { %>
+                                 <form action="/users/<%= u._id %>?_method=DELETE" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                     <button type="submit" class="p-2 text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition" title="Delete User"><i class="fas fa-trash w-4 text-center"></i></button>
+                                 </form>
+                             <% } else { %>
+                                 <button disabled class="p-2 text-slate-300 bg-slate-50 rounded-lg cursor-not-allowed" title="Cannot delete yourself"><i class="fas fa-trash w-4 text-center"></i></button>
+                             <% } %>
+                        </div>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
